@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>無料防犯診断（個人情報なし）｜AI防犯部</title><meta name="description" content="住まいのタイプと心配ごとを選ぶだけ。優先順位つきの対策と、買わなくて大丈夫な場合の判定をブラウザ内だけで表示します。"><link rel="canonical" href="https://bouhan.reiclam.com/shindan/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="AI防犯部"><meta property="og:title" content="無料防犯診断（個人情報なし）｜AI防犯部"><meta property="og:description" content="住まいのタイプと心配ごとを選ぶだけ。優先順位つきの対策と、買わなくて大丈夫な場合の判定をブラウザ内だけで表示します。"><meta property="og:url" content="https://bouhan.reiclam.com/shindan/"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://bouhan.reiclam.com/ogp.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "AI防犯部", "url": "https://bouhan.reiclam.com/", "publisher": {"@type": "Organization", "name": "レイクラム合同会社", "url": "https://www.reiclam.com/"}}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XXXXXXXXXX',{anonymize_ip:true});
+function helped(a,e){try{gtag('event','helped_action',Object.assign({site:'ai-bouhanbu',action_type:a},e||{}));gtag('event',a,Object.assign({site:'ai-bouhanbu'},e||{}))}catch(x){}}</script>
+<link rel="stylesheet" href="/style.css"></head><body>
+<header><a class="logo" href="/">AI防犯部</a><nav><a href="/chintai/">賃貸防犯</a><a href="/shindan/">無料診断</a><a href="/mado/">窓の対策</a><a href="/hojokin/">補助金</a><a href="/set/">予算別セット</a></nav></header>
+<main><h1>無料防犯診断</h1>
+<p>選択式・約3分。住所、間取りの詳細、不在時間、家族構成は聞きません。入力はサーバーに送信されません。</p>
+<form id="diag">
+<label>誰のための防犯対策ですか？</label><select id="who"><option value="self">自分の部屋</option><option value="family">一緒に暮らす家族の住まい</option><option value="parent">離れて暮らす親の家</option></select>
+<label>住まいのタイプ</label><select id="home"><option value="kodate">一戸建て</option><option value="chintai">賃貸（アパート・マンション）</option><option value="bunjo">分譲マンション</option><option value="jikka">離れて暮らす親の家・実家</option></select>
+<label>いちばん心配なこと</label><select id="worry"><option value="akisu">留守中の空き巣</option><option value="zaitaku">在宅中の侵入・強盗</option><option value="mado">窓からの侵入</option><option value="hitori">一人暮らしの安全全般</option></select>
+<label>窓のタイプ（分かる範囲で）</label><select id="win"><option value="hiki">引き違い窓（左右にスライド）</option><option value="tate">縦すべり出し窓（外へ開く）</option><option value="louver">ルーバー窓（ガラス板が重なった窓）</option><option value="unknown">分からない</option></select>
+<label>いまの戸締り習慣</label><select id="lock"><option value="always">外出時は必ず施錠している</option><option value="sometimes">短時間なら開けたままのことがある</option><option value="rare">あまり意識していない</option></select>
+<label>予算感</label><select id="budget"><option value="5000">5,000円まで</option><option value="10000">1万円まで</option><option value="20000">2万円まで</option><option value="30000">3万円まで</option></select>
+<p><button class="btn" type="button" onclick="runDiag()">結果を見る</button></p></form>
+<div id="result"></div>
+<script>
+var CARD_TEXT = "";
+function selText(id){ var s=document.getElementById(id); return s.options[s.selectedIndex].text; }
+function runDiag(){
+  var lock=document.getElementById('lock').value, win=document.getElementById('win').value,
+      home=document.getElementById('home').value, budget=document.getElementById('budget').value;
+  var free=[], buy=[], noBuy=false;
+  if(lock!=='always'){ free.push('無締りは一戸建て侵入窃盗の手口の41.5%（警察庁統計）。グッズの前に、短時間の外出でも施錠する習慣が最初の対策です。'); }
+  free.push('窓と玄関の戸締りを、指さしで確認する');
+  if(home==='chintai'){ free.push('管理会社に「鍵交換が済んでいるか」を確認する'); }
+  if(home==='jikka'){ free.push('家族との緊急連絡方法（電話・見守りアプリ）を決めておく'); }
+  if(win==='hiki'){ buy.push('引き違い窓は補助錠と窓アラームの適合範囲が広いタイプです。買う前に、サッシの寸法とガラスの種類を確認してください。'); }
+  if(win==='louver'){ buy.push('ルーバー窓は補助錠が付かないことが多いタイプです。面格子の後付け（管理会社確認が必要）や窓アラームを優先してください。'); }
+  if(win==='tate'){ buy.push('縦すべり出し窓は、開き方に合う補助錠が限られます。製品の対応窓タイプを必ず確認してください。'); }
+  if(win==='unknown'){ buy.push('窓タイプが分からない場合は、購入前に窓の写真でタイプを確認してから選んでください。合わない補助錠は返品の手間になります。'); }
+  if(home==='jikka'){ buy.push('離れて暮らす親の家は、センサーライト（光）とカメラ付きドアホン（目）の組み合わせが起点になります。'); }
+  if(lock==='always' && win!=='louver'){ noBuy=true; }
+  var who=document.getElementById('who').value;
+  if(who==='parent'){ free.push('帰省のタイミングで、窓の鍵の壊れ・郵便受けの溜まり具合を一緒に点検する'); }
+  if(who==='family'){ free.push('家族で「帰宅時の施錠」を1つだけルール化する（全部は続かない）'); }
+  var cond = selText('who') + '／' + selText('home') + '／' + selText('win') + '／予算 ' + Number(budget).toLocaleString() + '円まで';
+  var html='<div class="card" id="bouhan-card" style="border:2px solid #43b02a">';
+  html+='<h2 style="margin-top:0">わが家の防犯カード</h2><p style="font-size:14px;color:#5a6b60">'+cond+'<br>AI防犯部 無料診断の結果です。住所・間取りの詳細は記録していません。</p>';
+  if(noBuy){ html+='<p><strong>今回は、急いで買わなくて大丈夫な可能性があります。</strong>戸締り習慣ができている方は、まずSTEP 1の無料確認から始めてください。STEP 2は、余裕があるときの追加策です。</p>'; helped('no_buy_needed'); }
+  html+='<h3>STEP 1　今日やること（0円）</h3><ol>'+free.map(function(i){return '<li>'+i+'</li>'}).join('')+'</ol>';
+  if(buy.length){ html+='<h3>STEP 2　購入を検討するもの</h3><ol>'+buy.map(function(i){return '<li>'+i+'</li>'}).join('')+'</ol><p>予算の範囲の組み合わせは <a href="/set/">予算別セット提案</a> で見られます。お住まいの自治体によっては補助金で実質負担が下がります（<a href="/hojokin/">補助金ナビ</a>）。</p>'; }
+  html+='<h3>STEP 3　購入前の最終確認</h3><p>□ 管理会社の許可（賃貸の場合）　□ 製品の適合条件　□ 火災時の避難経路　□ 補助金の対象条件</p>';
+  html+='<p style="font-size:13px;color:#5a6b60">必要なものだけで、大丈夫。AI防犯部（bouhan.reiclam.com）</p></div>';
+  html+='<div class="safe"><strong>火災時の避難について：</strong>窓の補助錠やフィルムを使う場合は、火災時に内側から開けられるか、避難経路をふさがないかを必ず確認してください。</div>';
+  html+='<p><button class="btn green" type="button" onclick="saveCard()">カードを保存する</button> <button class="btn" type="button" onclick="window.print()">印刷する</button> <button class="btn" type="button" onclick="dlIcs()">3か月後の見直しをカレンダーに入れる</button></p>';
+  if(home==='chintai'){ html+='<p><button class="btn" type="button" onclick="copyMsg(this)">管理会社への確認文をコピーする</button></p>'; }
+  html+='<div class="card"><p><strong>AI防犯部は、あなたのお役に立てましたか？</strong>（助かった数の集計に使います）</p><p><button class="btn green" type="button" onclick="outcome(this,\'executed\')">対策を実行できた</button> <button class="btn" type="button" onclick="outcome(this,\'understood\')">何をすればよいか分かった</button> <button class="btn" type="button" onclick="outcome(this,\'saved\')">不要な買い物をしなくて済んだ</button> <button class="btn" type="button" onclick="outcome(this,\'unresolved\')">まだ解決していない</button></p><p id="outcome-thanks" style="font-size:13px;color:#5a6b60"></p></div>';
+  document.getElementById('result').innerHTML=html;
+  var lines=['わが家の防犯カード（AI防犯部）', cond, '', 'STEP 1 今日やること（0円）'].concat(free.map(function(x,i){return (i+1)+'. '+x}));
+  if(buy.length){ lines.push('', 'STEP 2 購入を検討するもの'); lines=lines.concat(buy.map(function(x,i){return (i+1)+'. '+x})); }
+  lines.push('', 'STEP 3 購入前の最終確認：管理会社の許可／製品の適合条件／火災時の避難経路／補助金の対象条件', '', '必要なものだけで、大丈夫。AI防犯部 https://bouhan.reiclam.com/');
+  CARD_TEXT = lines.join('\n');
+  helped('diagnosis_completed');
+}
+function outcome(btn, kind){ helped('outcome_selfreport', {outcome: kind}); if(kind!=='unresolved'){ helped('helpful_selfreport', {outcome: kind}); } var p=btn.parentElement; var bs=p.querySelectorAll('button'); for(var i=0;i<bs.length;i++){ bs[i].disabled=true; } document.getElementById('outcome-thanks').textContent='ありがとうございました。回答は集計して、サイトの改善に使います。'; }
+function saveCard(){
+  var blob=new Blob([CARD_TEXT],{type:'text/plain;charset=utf-8'});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='bouhan-card.txt'; a.click();
+  helped('defense_card_save');
+}
+function dlIcs(){
+  var d=new Date(); d.setMonth(d.getMonth()+3);
+  function p(n){return (n<10?'0':'')+n}
+  var ds=d.getFullYear()+p(d.getMonth()+1)+p(d.getDate());
+  var ics=['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','DTSTART;VALUE=DATE:'+ds,'SUMMARY:防犯の見直し（AI防犯部 わが家の防犯カード）','DESCRIPTION:戸締り・窓の補助錠・補助金の最新条件を確認する https://bouhan.reiclam.com/shindan/','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  var blob=new Blob([ics],{type:'text/calendar;charset=utf-8'});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='bouhan-review.ics'; a.click();
+  helped('defense_card_review_ics');
+}
+function copyMsg(btn){
+  var msg='防犯のため、窓に挟むタイプの補助錠と、貼るタイプの窓アラームを使いたいと考えています。原状回復に影響がない範囲で使ってよろしいでしょうか。';
+  if(navigator.clipboard){ navigator.clipboard.writeText(msg).then(function(){ btn.textContent='コピーしました'; }); }
+  helped('landlord_msg_copy');
+}
+</script></main>
+<footer><p><strong>AI防犯部</strong>は、レイクラム合同会社が運営する防犯情報メディアです。本サイトにはアフィリエイト広告（PR）が含まれます。</p><p><a href="/about/">運営者・選定基準</a></p><p>個人情報は最小限しか持ちません。無料診断では名前・メールアドレス・住所を取得しません。</p></footer></body></html>

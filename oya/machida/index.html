@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>親の家の防犯・補助金段取りパック｜12月25日締切・帰省前に終わらせる｜AI防犯部</title><meta name="description" content="町田市「2026年度 住まいの防犯対策補助金」（費用の1/2・上限1万円・先着5,000件）の段取りパック。対象判定、実質額の計算、領収書の名義の落とし穴、12月25日の締切までの逆算カレンダー。親の家が町田市にある子世代のために、町田市公式情報で作成。"><link rel="canonical" href="https://bouhan.reiclam.com/oya/machida/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="AI防犯部"><meta property="og:title" content="親の家の防犯・補助金段取りパック｜AI防犯部"><meta property="og:description" content="町田市の実家補助金は12月25日締切。帰省してからでは間に合わない。対象判定・実質額の計算・領収書の注意・逆算カレンダーを1ページに。"><meta property="og:url" content="https://bouhan.reiclam.com/oya/machida/"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://bouhan.reiclam.com/ogp.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "AI防犯部", "url": "https://bouhan.reiclam.com/", "publisher": {"@type": "Organization", "name": "レイクラム合同会社", "url": "https://www.reiclam.com/"}}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XXXXXXXXXX',{anonymize_ip:true});
+function helped(a,e){try{gtag('event','helped_action',Object.assign({site:'ai-bouhanbu',action_type:a},e||{}));gtag('event',a,Object.assign({site:'ai-bouhanbu'},e||{}))}catch(x){}}
+function yen(n){return n.toLocaleString('ja-JP')+'円'}
+function hojoCalc(price,points){var base=Math.max(0,price-points);var h=Math.floor(base/2/1000)*1000;if(h>10000)h=10000;if(h<0)h=0;return h}
+function runCalc(){var p=parseInt(document.getElementById('c-price').value,10);var u=parseInt(document.getElementById('c-points').value,10);if(isNaN(p)||p<0){document.getElementById('c-out').textContent='購入金額を入れてください。';return}if(isNaN(u)||u<0)u=0;if(u>p)u=p;var h1=hojoCalc(p,u);var h0=hojoCalc(p,0);var cash=p-u-h1;var total=cash+u;var msg='補助金の見込み：'+yen(h1)+'（対象金額 '+yen(p-u)+' の1/2、上限1万円、1,000円未満切り捨て）\nあなたの実質負担：'+yen(total)+'（現金 '+yen(cash)+' ＋ ポイント '+yen(u)+'）';if(u>0){if(h1<h0){msg+='\nポイントを使わない場合の補助金は '+yen(h0)+'。この条件では、ポイントを使うと補助金が '+yen(h0-h1)+' 減ります。'}else{msg+='\nポイントを使わない場合の補助金も '+yen(h0)+' で、差はありません。'}}document.getElementById('c-out').textContent=msg;helped('machida_calc')}
+function runCheck(){var ids=['q1','q2','q3','q4'];var vals=ids.map(function(i){return document.getElementById(i).value});var out=document.getElementById('check-out');if(vals.indexOf('')>=0){out.textContent='4つすべてに答えてください。';return}var no=[];var unknown=[];vals.forEach(function(v,i){if(v==='no')no.push(i+1);if(v==='unknown')unknown.push(i+1)});var msg;var res;if(no.length){res='out';msg='「いいえ」があった項目（'+no.join('・')+'番）により、対象外になる可能性があります。とくに2番（昨年度の受給）は、受けた世帯が対象外と公式に明記されています。迷う場合は、購入前に町田市 市民生活安全課（042-724-4003）へ相談してください。市も「対象かどうか判断に迷う場合は購入前に相談を」と案内しています。'}else if(unknown.length){res='unknown';msg='「分からない」があった項目（'+unknown.join('・')+'番）を先に確認してください。2番は親に電話で聞けば分かります。購入前に確認すれば、買い間違いは防げます。不明な点は町田市 市民生活安全課（042-724-4003）でも相談できます。'}else{res='ok';msg='4つとも条件に合っています。対象になる可能性が高いです。あとは「領収書の名義」と「12月25日の締切」です。下の段取りどおりに進めてください（最終的な対象可否は市の審査で決まります）。'}out.textContent=msg;helped('machida_eligibility_check',{result:res})}
+function dlIcs(){function ev(d,s,desc){return ['BEGIN:VEVENT','UID:'+d+'-machida@bouhan.reiclam.com','DTSTAMP:20261128T000000Z','DTSTART;VALUE=DATE:'+d,'SUMMARY:'+s,'DESCRIPTION:'+desc,'BEGIN:VALARM','TRIGGER:-PT9H','ACTION:DISPLAY','END:VALARM','END:VEVENT']}var lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//AI-Bouhanbu//Machida Pack//JA'].concat(ev('20261205','親に電話：昨年度、補助金を受けていないか確認','町田市 住まいの防犯対策補助金の段取り開始。親に「昨年度（2025年度）に町田市や都内の自治体の防犯補助金を受けていないか」を確認する。段取りパック： https://bouhan.reiclam.com/oya/machida/')).concat(ev('20261218','購入と設置を終える目安（領収書は親の名前で）','領収書の購入者名は申請者（親）名のものに限る。機器ごとの金額が分かる領収書の原本を保管。ポイントで払った分は補助の対象金額から除かれる。')).concat(ev('20261225','町田市 住まいの防犯対策補助金の申請締切','申請は町田市公式LINE・郵送（消印有効）・市民生活安全課窓口。必要書類がそろった時点の先着順。')).concat(['END:VCALENDAR']);var blob=new Blob([lines.join('\r\n')],{type:'text/calendar'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='machida-bohan-schedule.ics';document.body.appendChild(a);a.click();a.remove();helped('machida_ics_download')}
+function copyMsg(){var t=document.getElementById('line-msg').textContent;function done(){document.getElementById('copy-done').textContent='コピーしました。LINEやメールでそのまま送れます。';helped('parent_message_copy');}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,done);}else{done();}}
+window.addEventListener('DOMContentLoaded',function(){var d=Math.ceil((new Date('2026-12-25T23:59:59+09:00')-new Date())/86400000);var el=document.getElementById('days-left');if(el){el.textContent=d>0?('あと '+d+' 日'):''}});</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "町田市の防犯補助金は、子どもが親のために買ってあげても対象になりますか？", "acceptedAnswer": {"@type": "Answer", "text": "領収書の購入者名は申請者（親）名のものに限るとされているため、子どもが自分の名前で購入すると対象外になる可能性があります。親の名前で購入し、機器ごとの金額が分かる領収書の原本を保管してください。"}}, {"@type": "Question", "name": "楽天ポイントで払ったら、町田市の補助金はどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "ポイント・クーポン利用分は購入・設置金額から除かれます。たとえば2万円の買い物で2,000円分ポイントを使うと、補助は9,000円になり、ポイントなしの場合の1万円より1,000円減ります。条件によってはポイントを使わないほうが得になるため、このページの計算で比べられます。"}}, {"@type": "Question", "name": "親が昨年度も防犯補助金をもらっていたら、今年も申請できますか？", "acceptedAnswer": {"@type": "Answer", "text": "2025年度に町田市の同補助金、または都内の他自治体の同類の補助金を受けた世帯（その構成員を含む世帯）は、2026年度は対象外です。まず親に昨年度の受給を確認してください。"}}, {"@type": "Question", "name": "町田市の防犯補助金は、賃貸の実家でも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "対象物件は一戸建て住宅・共同住宅の専有部分で、賃貸住宅も含まれます。ただし機器の設置には所有者（大家さん）の同意が必要です。"}}, {"@type": "Question", "name": "町田市の防犯補助金は、子どもが代理で申請できますか？", "acceptedAnswer": {"@type": "Answer", "text": "申請者は親の世帯です。公式ページには代理申請・委任状の明記がありません（2026年11月28日確認）。書類の準備や下書きは子どもが手伝えますが、代理で申請できるかは町田市 市民生活安全課（042-724-4003）に確認してください。"}}]}</script>
+<link rel="stylesheet" href="/style.css"></head><body>
+<header><a class="logo" href="/">AI防犯部</a><nav><a href="/chintai/">賃貸防犯</a><a href="/shindan/">無料診断</a><a href="/mado/">窓の対策</a><a href="/hojokin/">補助金</a><a href="/set/">予算別セット</a></nav></header>
+<main><h1>親の家の防犯・補助金段取りパック</h1>
+<p>親の実家が町田市にある方へ。町田市の「2026年度 住まいの防犯対策補助金」は、防犯機器の購入・設置費用の<strong>1/2（上限1万円）</strong>を補助します。ただし<strong>申請の締切は2026年12月25日</strong>。多くの方の年末帰省より前です。<strong>「帰省ついでに設置して申請」では間に合いません。</strong>今週、子どもが親に電話して、帰省前に申請まで終わらせる——それがこのパックの段取りです。</p>
+<div class="note"><strong>締切まで <span id="days-left"></span></strong>（2026年12月25日）。先着5,000件で、必要書類がそろった時点の先着順です。2026年10月31日時点で累計1,736件の申請がありました。予算の上限に達した場合は、期間内でも受付が終了します（町田市公式ページ、2026年11月28日確認）。</div>
+
+<h2>STEP 0　まず、対象かどうかを確認する</h2>
+<div class="card">
+<label for="q1">1. 親は町田市に住民登録があり、その住所に住んでいる</label>
+<select id="q1"><option value="">選んでください</option><option value="yes">はい</option><option value="no">いいえ</option><option value="unknown">分からない</option></select>
+<label for="q2">2. 親の世帯は、2025年度に町田市や都内の他自治体の同種の防犯補助金を受けていない</label>
+<select id="q2"><option value="">選んでください</option><option value="yes">はい（受けていない）</option><option value="no">いいえ（受けた）</option><option value="unknown">分からない</option></select>
+<label for="q3">3. 買うもの（または2026年4月1日以降に買ったもの）は、対象機器に入っている</label>
+<select id="q3"><option value="">選んでください</option><option value="yes">はい</option><option value="no">いいえ</option><option value="unknown">分からない</option></select>
+<label for="q4">4. 実家が賃貸の場合、大家さん（所有者）の設置の同意が得られる（持ち家なら「はい」）</label>
+<select id="q4"><option value="">選んでください</option><option value="yes">はい</option><option value="no">いいえ</option><option value="unknown">分からない</option></select>
+<p><button class="btn" type="button" onclick="runCheck()">対象かどうか判定する</button></p>
+<p id="check-out" style="font-weight:700;white-space:pre-line"></p>
+<p style="font-size:13px;color:#5a6b60">対象機器：防犯カメラ（屋外から視認できる場所に設置するもの）、カメラ付きインターホン、防犯フィルム、面格子、センサーライト（屋外に設置するもの）、防犯性能の高い錠・補助錠、サムターンカバー・ロックカバー、防犯砂利、センサーアラーム、ダミーカメラ。購入対象期間は2026年4月1日〜12月25日です。なお、ガラス飛散防止フィルムはこの補助金の対象外です（別の防災の制度の対象になる場合があります）。</p>
+</div>
+
+<h2>STEP 1　実質いくらになるか、先に計算しておく</h2>
+<div class="card">
+<p>補助額は「対象金額の1/2、上限1万円、1,000円未満は切り捨て」。対象金額からは、ポイント・クーポンで払った分が除かれます。計算例を先に置きます（価格は目安です）。</p>
+<table>
+<tr><th>買い物の例</th><th>購入金額</th><th>補助の見込み</th><th>実質負担</th></tr>
+<tr><td>窓まわりだけ：補助錠＋窓用アラーム</td><td>4,450円</td><td>2,000円</td><td><strong>2,450円</strong></td></tr>
+<tr><td>カメラ付きインターホン</td><td>19,800円</td><td>9,000円</td><td><strong>10,800円</strong></td></tr>
+<tr><td>防犯カメラ＋設置工事</td><td>34,800円</td><td>10,000円（上限）</td><td><strong>24,800円</strong></td></tr>
+</table>
+<p style="font-size:13px;color:#5a6b60">補助錠2,960円・窓用アラーム1,490円は楽天市場の実勢価格の目安（2026年11月調べ）。防犯カメラ19,800円＋設置工事15,000円は、町田市公式ページに載っている領収書の記載例の金額です。送料は補助の対象金額に含まれません。</p>
+<div class="note"><strong>ポイントの落とし穴：</strong>20,000円の買い物で2,000円分のポイントを使うと、対象金額は18,000円になり、補助は9,000円。ポイントなしなら補助は10,000円です。<strong>ポイントを使ったことで、補助が1,000円減ります。</strong>条件によっては「ポイントを使わない買い方」が得になります。下の計算で、あなたの条件で比べてください。</div>
+<details><summary style="font-weight:700;cursor:pointer">自分の金額で計算する（任意）</summary>
+<label for="c-price">購入金額（税込・設置費込み、円）</label>
+<input id="c-price" type="number" inputmode="numeric" min="0" placeholder="例：20000" style="width:100%;padding:10px;font-size:16px">
+<label for="c-points">ポイント・クーポンで払う分（円）</label>
+<input id="c-points" type="number" inputmode="numeric" min="0" placeholder="例：2000" style="width:100%;padding:10px;font-size:16px">
+<p><button class="btn green" type="button" onclick="runCalc()">補助と実質負担を計算する</button></p>
+<p id="c-out" style="font-weight:700;white-space:pre-line"></p>
+</details>
+</div>
+
+<h2>STEP 2　買い方を間違えない（領収書がすべて）</h2>
+<div class="card">
+<p>町田市の申請に必要な書類は3点です。</p>
+<ul>
+<li><strong>領収書の原本</strong>——次の5つがすべて確認できるもの：(1)購入者名 (2)購入日（注文日） (3)購入店名 (4)商品名（品番） (5)防犯機器ごとの購入金額（設置金額を含む）。切り取らず、そのまま添付します</li>
+<li><strong>申請者名義の振込先口座情報の写し</strong>（通帳の写しなど）</li>
+<li><strong>申請者の本人確認書類の写し</strong>（運転免許証、マイナンバーカード表面のみ、など）</li>
+</ul>
+<p><strong>いちばんの落とし穴は名義です。</strong>領収書の購入者名は「申請者名のものに限る」とされています。子どもが自分の名前・自分のアカウントで買ってしまうと、対象外になる可能性があります。<strong>買うときは親の名前で。</strong>楽天市場などの通販で買う場合は、注文前にショップへ「領収書に購入者名（親の氏名）・商品名（品番）・機器ごとの金額が入るか」を確認してください。領収書が出ない・名義が変えられない店では買わないのが安全です。</p>
+<p>なお、買う前に道具ありきで考えなくて大丈夫です。窓の鍵の壊れや合かぎの所在など、0円の点検で足りる家もあります（<a href="/oya/">実家の帰省15分点検</a>）。補助金は「買えばもらえる」ものではなく、必要な対策に使うものです。</p>
+</div>
+
+<h2>STEP 3　締切から逆算して、段取りを終える</h2>
+<div class="card">
+<table>
+<tr><th>いつ</th><th>やること</th><th>誰が</th></tr>
+<tr><td><strong>今週</strong></td><td>親に電話して、昨年度（2025年度）に同種の補助金を受けていないか確認する。買いたい機器が対象か迷う場合は、市に相談する</td><td>子ども</td></tr>
+<tr><td><strong>12月18日ごろまで</strong></td><td>親の名前で購入し、領収書の原本を保管。設置まで終える</td><td>子ども＋親</td></tr>
+<tr><td><strong>12月25日（締切）</strong></td><td>申請する。方法は3つ：町田市公式LINE（スマートフォンのみ）／郵送（〒194-8520 町田市森野2-2-22 町田市役所 市民生活安全課、消印有効）／窓口（市庁舎3階 市民生活安全課）</td><td>親（申請者）</td></tr>
+<tr><td>申請後</td><td>交付決定の通知が郵送で届く。入金は申請月から概ね3か月後（不備がない場合）</td><td>—</td></tr>
+</table>
+<p><button class="btn" type="button" onclick="dlIcs()">この段取りをカレンダーに登録する（.ics）</button></p>
+<p style="font-size:13px;color:#5a6b60">12月5日「親に電話」、12月18日「購入と設置」、12月25日「申請締切」の3件が登録されます。登録はあなたの端末の中だけで行われ、当サイトに情報は送られません。</p>
+<p><strong>代理申請について：</strong>申請者は親の世帯です。公式ページには代理申請・委任状の明記がありませんでした（2026年11月28日確認）。書類の下書きや準備は子どもが手伝えますが、代理で申請できるかどうかは、町田市 市民生活安全課（電話：042-724-4003）に確認してください。分からないことを分かったふりはしません。</p>
+</div>
+
+<h2>親に送る文例（コピーしてそのまま使えます）</h2>
+<div class="card"><p id="line-msg">実家の防犯で、町田市から補助金が出る制度があるよ。カメラ付きインターホンとか窓の補助錠とか、買った金額の半分（上限1万円）が戻る仕組み。ただ締切が12月25日で、先着順らしい。去年、同じような補助金をもらったことある？ なければ、帰省の前に段取りだけ一緒に進めよう。買うときは領収書の名前がお父さん（お母さん）の名前じゃないとダメらしいから、そこだけ気をつけよう。</p>
+<p><button class="btn green" type="button" onclick="copyMsg()">この文をコピーする</button> <span id="copy-done" style="font-size:13px;color:#5a6b60"></span></p></div>
+
+<h2>よくある質問</h2>
+<div class="card"><h3>Q. 子どもが親のために買ってあげても対象になりますか？</h3><p>領収書の購入者名は申請者（親）名のものに限るとされているため、子どもが自分の名前で購入すると対象外になる可能性があります。親の名前で購入し、機器ごとの金額が分かる領収書の原本を保管してください。</p></div>
+<div class="card"><h3>Q. 楽天ポイントで払ったら、補助金はどうなりますか？</h3><p>ポイント・クーポン利用分は購入・設置金額から除かれます。たとえば2万円の買い物で2,000円分ポイントを使うと、補助は9,000円になり、ポイントなしの場合の1万円より1,000円減ります。条件によってはポイントを使わないほうが得になるため、このページの計算で比べられます。</p></div>
+<div class="card"><h3>Q. 親が昨年度も防犯補助金をもらっていたら、今年も申請できますか？</h3><p>2025年度に町田市の同補助金、または都内の他自治体の同類の補助金を受けた世帯（その構成員を含む世帯）は、2026年度は対象外です。まず親に昨年度の受給を確認してください。</p></div>
+<div class="card"><h3>Q. 賃貸の実家でも使えますか？</h3><p>対象物件は一戸建て住宅・共同住宅の専有部分で、賃貸住宅も含まれます。ただし機器の設置には所有者（大家さん）の同意が必要です。</p></div>
+<div class="card"><h3>Q. 子どもが代理で申請できますか？</h3><p>申請者は親の世帯です。公式ページには代理申請・委任状の明記がありません（2026年11月28日確認）。書類の準備や下書きは子どもが手伝えますが、代理で申請できるかは町田市 市民生活安全課（042-724-4003）に確認してください。</p></div>
+
+<div class="note">出典：町田市公式ページ「2026年度町田市住まいの防犯対策補助金（申請受付中です）」（2026年11月7日更新）を2026年11月28日に確認し、その内容に基づいて作成しました。制度は変更・終了する場合があります。申請前に必ず公式ページで最新情報を確認してください。問い合わせ：町田市 防災安全部 市民生活安全課（電話 042-724-4003）。このページはAI防犯部（レイクラム合同会社）が、買う側の代理人として作成した段取り案内です。商品の販売ページではありません。</div>
+<p><a class="btn green" href="/oya/">実家の防犯・段取りの全体像へ</a> <a class="btn" href="/shindan/">親の家を無料診断する</a></p>
+</main>
+<footer><p><strong>AI防犯部</strong>は、レイクラム合同会社が運営する防犯情報メディアです。本サイトにはアフィリエイト広告（PR）が含まれます。</p><p><a href="/about/">運営者・選定基準</a></p><p>個人情報は最小限しか持ちません。無料診断では名前・メールアドレス・住所を取得しません。</p></footer></body></html>
