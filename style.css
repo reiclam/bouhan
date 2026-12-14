@@ -32,3 +32,5 @@ th{background:#e8f6e3}
 footer{background:#2e4630;color:#dcead8;padding:26px 20px;font-size:14px}footer a{color:#fff}
 .tag{display:inline-block;background:#e8f6e3;color:#2e8b1e;border-radius:0;padding:2px 12px;font-size:13px;font-weight:700;margin-right:6px}
 .price{font-size:24px;font-weight:900;color:#2e8b1e}
+
+@media(max-width:760px){.hero figure img{height:220px!important}}
