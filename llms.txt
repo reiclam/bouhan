@@ -14,6 +14,10 @@ AI防犯部は、利用者の側に立つ防犯の「購買エージェント」
 - 窓の防犯対策×適合判定: https://bouhan.reiclam.com/mado/
 - 予算別セット提案: https://bouhan.reiclam.com/set/
 - 護身用品を買う前に知るべき法的注意: https://bouhan.reiclam.com/goshin-chui/
+- 不審な電話・メール・訪問販売への対処（その場で契約しない・払わない・家に入れない、クーリング・オフ、相談先#9110・188）: https://bouhan.reiclam.com/fushin/
+- 引っ越し直後の防犯チェック（鍵交換の確認と初日の点検）: https://bouhan.reiclam.com/hikkoshi/
+- 一人暮らしの帰宅時と夜の防犯（帰り道・玄関前・在宅の夜）: https://bouhan.reiclam.com/hitorigurashi/
+- 付けた後の防犯点検（電池・ゆるみ・退去時の原状回復）: https://bouhan.reiclam.com/tenken/
 - 運営者・選定基準: https://bouhan.reiclam.com/about/
 
 ## 重要な事実（出典つき）
