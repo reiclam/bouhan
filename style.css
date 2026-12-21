@@ -7,8 +7,8 @@ header nav{display:flex;gap:2px;overflow-x:auto;-webkit-overflow-scrolling:touch
 header nav a{color:#24313a;text-decoration:none;font-weight:700;font-size:14px;padding:6px 10px;white-space:nowrap;flex:none;border-radius:0}
 header nav a:hover{background:#e8f6e3}
 main{max-width:920px;margin:0 auto;padding:0 16px 56px}
-.hero{background:linear-gradient(135deg,#43b02a,#7cc94a);border-radius:0;margin:0 -16px;padding:40px 22px 34px;color:#fff;text-align:center}
-.hero .power{font-size:clamp(52px,14vw,96px);font-weight:900;line-height:1.05;letter-spacing:.02em;text-shadow:0 3px 0 rgba(0,0,0,.12);margin:6px 0}
+.hero{background:linear-gradient(135deg,#43b02a,#7cc94a);border-radius:0;margin:0 -16px;padding:22px 22px 18px;color:#fff;text-align:center}
+.hero .power{font-size:clamp(40px,10vw,72px);font-weight:900;line-height:1.05;letter-spacing:.02em;text-shadow:0 3px 0 rgba(0,0,0,.12);margin:6px 0}
 .hero .sub{font-size:clamp(16px,4.4vw,22px);font-weight:700;margin:8px 0 4px}
 .hero .lead{font-size:15px;opacity:.95;max-width:640px;margin:10px auto 0}
 .searchbox{background:#fff;border-radius:0;padding:16px;margin:22px auto 4px;max-width:640px;box-shadow:0 8px 24px rgba(0,0,0,.18);color:#24313a}
@@ -41,7 +41,7 @@ footer{background:#2e4630;color:#dcead8;padding:26px 20px;font-size:14px}footer 
 .fvgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:14px 0}
 .fvgrid .fv{margin:0}
 .phero{margin:0 -16px 8px}
-.phero img{width:100%;height:340px;object-fit:cover;display:block}
+.phero img{width:100%;height:260px;object-fit:cover;display:block}
 .phero figcaption{font-size:12.5px;color:#5a6b60;padding:6px 16px 0}
 .steps{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 .step{flex:1;min-width:130px;background:#e8f6e3;padding:14px 12px;font-weight:800;text-align:center}
@@ -50,4 +50,4 @@ footer{background:#2e4630;color:#dcead8;padding:26px 20px;font-size:14px}footer 
 .bar-row .bl{flex:none;width:86px;font-weight:800;text-align:right}
 .bar-row .bar{height:26px;background:#43b02a}
 .bar-row .bv{font-weight:800;color:#2e8b1e}
-@media(max-width:760px){.phero img{height:220px}}
+@media(max-width:760px){.phero img{height:180px}}
